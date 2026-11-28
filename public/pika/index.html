@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pusat Informasi & Kebutuhan Akademik — Divisi Riset HMTI FT UNSIKA">
+  <title>PIKA HMTI — Divisi Riset HMTI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Terapkan tema tersimpan sebelum render — cegah flash */
+    (function () {
+      var t = localStorage.getItem('pika-theme');
+      document.documentElement.setAttribute('data-theme', t || 'dark');
+    })();
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBVB4Z4JYJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GBVB4Z4JYJ');
+  </script>
+</head>
+<body>
+
+<!-- Proteksi PIN — cek sessionStorage sebelum tampil konten -->
+<script>
+  // ============================================================
+  // 🔧 MAINTENANCE MODE — harus sama dengan setting di pin.html
+  // ============================================================
+  var MAINTENANCE_MODE = false;
+  if (MAINTENANCE_MODE) { window.location.replace('maintenance.html'); }
+  // ============================================================
+
+  (function() {
+    var auth    = sessionStorage.getItem('pika_auth');
+    var expires = parseInt(sessionStorage.getItem('pika_expires') || '0');
+    if (auth !== 'true' || Date.now() >= expires) {
+      sessionStorage.removeItem('pika_auth');
+      sessionStorage.removeItem('pika_expires');
+      window.location.replace('pin.html');
+    }
+  })();
+</script>
+
+<!-- Orbs dekorasi -->
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+<div class="orb orb-3" aria-hidden="true"></div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar">
+  <a class="nav-brand" href="index.html">
+    <img class="nav-logo-img" src="assets/img/pika_logo_real.png" alt="Logo PIKA">
+    <span class="nav-brand-text">PIKA <em>HMTI</em></span>
+  </a>
+  <div class="nav-right">
+    <button class="nav-beli-btn" onclick="openBeliModal()">✨ Custom PIN</button>
+    <button class="btn-theme" id="btnTheme" onclick="toggleTheme()" title="Ganti tema"></button>
+  </div>
+</nav>
+
+
+<!-- ══════════ BANNER PENGUMUMAN ══════════ -->
+<div class="announce-bar" id="announceBar" role="region" aria-label="Pengumuman">
+  <div class="announce-bg"></div>
+  <div class="announce-inner">
+    <div class="announce-badge" id="announceBadge">
+      <span class="announce-dot"></span>
+      <span id="announceBadgeText">Pengumuman</span>
+    </div>
+    <div class="announce-stage" id="announceStage"></div>
+    <div class="announce-dots" id="announceDots"></div>
+    <button class="announce-close" onclick="closeAnnounce()" title="Tutup pengumuman" aria-label="Tutup pengumuman">✕</button>
+  </div>
+  <div class="announce-progress" id="announceProgress"></div>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-copy">
+      <div class="hero-logos">
+        <img class="hero-logo" src="assets/img/logo_unsika.png" alt="Unsika">
+        <div class="hero-sep"></div>
+        <img class="hero-logo hero-logo-pika" src="assets/img/pika_logo_real.png" alt="PIKA HMTI">
+        <div class="hero-sep"></div>
+        <img class="hero-logo" src="assets/img/logo_hmti.webp" alt="HMTI">
+      </div>
+
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Divisi Riset · HMTI · Fakultas Teknik UNSIKA
+      </div>
+
+      <h1 class="hero-title">
+        Pusat Informasi &amp;<br>
+        <span class="hero-title-grad">Kebutuhan Akademik</span>
+      </h1>
+
+      <p class="hero-sub">
+        Platform digital resmi HMTI untuk mengakses template laporan, bank materi &amp; soal,
+        informasi kerja praktik, jurnal referensi, dan software perkuliahan Teknik Industri
+        secara terpusat dan terstruktur.
+      </p>
+
+      <div class="hero-search">
+        <input type="text" id="searchInput" placeholder="Cari materi akademik..." autocomplete="off">
+        <span class="hero-search-icon">⌕</span>
+      </div>
+
+      <!-- Filter chips -->
+      <div class="filter-chips" id="filterChips">
+        <button class="fchip active" data-cat="all"      onclick="filterCat('all')">Semua</button>
+        <button class="fchip"        data-cat="template"  onclick="filterCat('template')">Template</button>
+        <button class="fchip"        data-cat="materi"    onclick="filterCat('materi')">Bank Materi</button>
+        <button class="fchip"        data-cat="kp"        onclick="filterCat('kp')">Kerja Praktik</button>
+        <button class="fchip"        data-cat="info"      onclick="filterCat('info')">Informasi</button>
+        <button class="fchip"        data-cat="jurnal"    onclick="filterCat('jurnal')">Jurnal &amp; Referensi</button>
+        <button class="fchip"        data-cat="software"  onclick="filterCat('software')">Software</button>
+      </div>
+    </div>
+
+    <aside class="hero-side" aria-label="Kata-kata hari ini dan ringkasan PIKA HMTI">
+      <figure class="quote-board">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <div class="quote-label"><span class="badge-dot"></span> Kata-kata hari ini</div>
+        <blockquote class="quote-text" id="quoteText"></blockquote>
+        <figcaption class="quote-foot">
+          <span class="quote-date" id="quoteDate"></span>
+          <button type="button" class="quote-next" id="quoteNext" aria-label="Tampilkan kata-kata lain">Kutipan lain &#8635;</button>
+        </figcaption>
+      </figure>
+
+      <nav class="tool-bridge" aria-label="Kalkulator HMTI">
+        <a class="tool-card" href="https://hmti.ft.unsika.ac.id/SKPCalculator/" target="_blank" rel="noopener">
+          <span class="tool-icon" aria-hidden="true">🏅</span>
+          <span class="tool-body">
+            <span class="tool-title">Kalkulator SKP</span>
+            <span class="tool-desc">Catat prestasi, hitung skor, unduh Berita Acara Excel</span>
+          </span>
+          <svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="tool-card" href="https://hmti.ft.unsika.ac.id/CalculatorIP/" target="_blank" rel="noopener">
+          <span class="tool-icon" aria-hidden="true">📊</span>
+          <span class="tool-body">
+            <span class="tool-title">Kalkulator IPK &amp; IPS</span>
+            <span class="tool-desc">Hitung IPS per semester dan IPK kumulatif</span>
+          </span>
+          <svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </nav>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">6</span>
+          <span class="stat-lbl">Materi</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">6</span>
+          <span class="stat-lbl">Kategori</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">1</span>
+          <span class="stat-lbl">Bank Materi</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="currentYear"></span>
+          <span class="stat-lbl">Update</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+  <script>
+    // Kata-kata hari ini: ganti otomatis tiap hari, tombol "Kutipan lain" buat lihat yang berikutnya
+    (function () {
+      var quotes = [
+        { t: 'Mulai dari yang kecil, asal konsisten. Tugas besar cuma kumpulan tugas kecil yang dicicil.', h: 'asal konsisten' },
+        { t: 'Nggak ada proses yang efisien kalau nggak pernah dievaluasi. Berlaku juga buat cara belajarmu.', h: 'cara belajarmu' },
+        { t: 'IPK itu penting, tapi cara kamu mikir dan kerja bareng tim jauh lebih lama kepakenya.', h: 'cara kamu mikir' },
+        { t: 'Bingung itu tanda lagi belajar. Yang bahaya itu pura-pura ngerti.', h: 'pura-pura ngerti' },
+        { t: 'Jangan nunggu siap. Mulai dulu, rapikan sambil jalan.', h: 'Mulai dulu' },
+        { t: 'Data yang rapi hari ini bikin keputusanmu lebih tenang besok.', h: 'keputusanmu lebih tenang' },
+        { t: 'Satu jam fokus lebih berharga daripada lima jam belajar sambil scroll.', h: 'Satu jam fokus' },
+        { t: 'Tanya itu bukan tanda lemah. Itu cara tercepat buat nggak salah arah.', h: 'cara tercepat' },
+        { t: 'Bottleneck terbesar sering bukan di mesin, tapi di kebiasaan menunda.', h: 'kebiasaan menunda' },
+        { t: 'Kerja tim yang baik itu soal komunikasi, bukan soal siapa paling jago.', h: 'komunikasi' },
+        { t: 'Istirahat itu bagian dari proses. Mesin aja butuh maintenance.', h: 'butuh maintenance' },
+        { t: 'Progres pelan tetap progres. Yang penting arahnya jelas.', h: 'arahnya jelas' },
+        { t: 'Rapikan file hari ini, kamu yang di minggu UAS bakal berterima kasih.', h: 'berterima kasih' },
+        { t: 'Gagal sekali itu data. Gagal berkali-kali tanpa belajar baru namanya pola.', h: 'Gagal sekali itu data' }
+      ];
+
+      var now = new Date();
+      var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      var idx = dayNum % quotes.length;
+
+      var box  = document.getElementById('quoteText');
+      var next = document.getElementById('quoteNext');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function render(i) {
+        var q = quotes[i], pos = q.t.indexOf(q.h);
+        box.textContent = '';
+        if (pos < 0) { box.textContent = q.t; return; }
+        box.appendChild(document.createTextNode(q.t.slice(0, pos)));
+        var em = document.createElement('span');
+        em.className = 'q-hl';
+        em.textContent = q.h;
+        box.appendChild(em);
+        box.appendChild(document.createTextNode(q.t.slice(pos + q.h.length)));
+      }
+
+      function swap(i) {
+        if (reduce) { render(i); return; }
+        box.classList.add('is-out');
+        setTimeout(function () { render(i); box.classList.remove('is-out'); }, 160);
+      }
+
+      render(idx);
+      document.getElementById('quoteDate').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      next.addEventListener('click', function () { idx = (idx + 1) % quotes.length; swap(idx); });
+    })();
+  </script>
+</header>
+
+<!-- ══════════ ABOUT STRIP ══════════ -->
+<div class="about-strip">
+  <div class="about-card">
+    <div class="about-card-icon">🎓</div>
+    <div class="about-card-body">
+      <div class="about-card-title">Tentang PIKA HMTI</div>
+      <p class="about-card-text">
+        <b>PIKA HMTI</b> — <b>Pusat Informasi &amp; Kebutuhan Akademik</b> adalah platform digital resmi
+        yang dikembangkan oleh <b>Divisi Riset Himpunan Mahasiswa Teknik Industri (HMTI)</b>,
+        Fakultas Teknik, Universitas Singaperbangsa Karawang.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CARD GRID ══════════ -->
+<main class="main">
+
+  <div class="sec-header">
+    <span class="sec-title">Semua Materi</span>
+    <span class="sec-count" id="visibleCount">6 item</span>
+  </div>
+
+  <div class="grid" id="cardGrid">
+
+    <div class="card" data-category="template">
+      <div class="card-icon">📄</div>
+      <span class="card-cat">Template</span>
+      <h3>Template Laporan &amp; Tugas</h3>
+      <p>Template resmi laporan, tugas, dan dokumen akademik Teknik Industri</p>
+      <a class="card-link" href="https://drive.google.com/drive/folders/1GcXxpwDkxRmOV_-Uhjtdee8fyt7o0lii?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Buka
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 10 L10 2 M5 2 L10 2 L10 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="card" data-category="materi">
+      <div class="card-icon">📚</div>
+      <span class="card-cat">Bank Materi</span>
+      <h3>Bank Materi &amp; Soal</h3>
+      <p>Kumpulan materi kuliah, soal ujian, dan pembahasan mata kuliah Teknik Industri</p>
+      <a class="card-link" href="https://drive.google.com/drive/folders/1xjujcTqNeb6LAtSyhHIpqn5XRmkNju6T?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Buka
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 10 L10 2 M5 2 L10 2 L10 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="card" data-category="kp">
+      <div class="card-icon">🏭</div>
+      <span class="card-cat">Kerja Praktik</span>
+      <h3>Informasi Kerja Praktik</h3>
+      <p>Panduan, persyaratan, format laporan, dan prosedur pelaksanaan KP</p>
+      <a class="card-link" href="https://drive.google.com/drive/folders/1I3FjbeWzTWawlmYm6R78emaDf1RBOkjd?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Buka
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 10 L10 2 M5 2 L10 2 L10 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="card" data-category="info">
+      <div class="card-icon">ℹ️</div>
+      <span class="card-cat">Informasi</span>
+      <h3>Informasi Umum</h3>
+      <p>Pengumuman resmi, agenda akademik, regulasi, dan info penting kampus</p>
+      <a class="card-link" href="https://drive.google.com/drive/folders/14moNY5oKyQQLyELaHzGD9sq2Mik6CfRZ?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Buka
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 10 L10 2 M5 2 L10 2 L10 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="card" data-category="jurnal">
+      <div class="card-icon">🔬</div>
+      <span class="card-cat">Jurnal &amp; Referensi</span>
+      <h3>Jurnal &amp; Buku Referensi</h3>
+      <p>Kumpulan jurnal ilmiah, buku teks, dan referensi akademik Teknik Industri</p>
+      <a class="card-link" href="https://drive.google.com/drive/folders/1xQHdjM-QhK36TtWt-uTGEXdcgPwgd93l?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Buka
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 10 L10 2 M5 2 L10 2 L10 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="card" data-category="software">
+      <div class="card-icon">💻</div>
+      <span class="card-cat">Software</span>
+      <h3>Software &amp; Instalasi</h3>
+      <p>Software pendukung perkuliahan, praktikum, dan panduan instalasinya</p>
+      <a class="card-link" href="https://drive.google.com/drive/folders/1RPVr447onmN33UrZUBO03tdHuxC_bN5l?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Buka
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 10 L10 2 M5 2 L10 2 L10 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="empty" id="emptyState" style="display:none;">
+      <div style="font-size:36px">📭</div>
+      <p>Tidak ada hasil ditemukan.</p>
+    </div>
+
+  </div>
+</main>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ FEEDBACK ══════════ -->
+<section class="feedback-section" id="saran">
+  <div class="section-inner">
+
+    <div class="section-label">Feedback Platform</div>
+    <h2 class="section-heading">Saran &amp; <span class="g">Report</span></h2>
+    <p class="section-desc">
+      Bantu kami meningkatkan PIKA HMTI. Sampaikan saran, laporan link rusak,
+      atau permintaan materi baru. Setiap pesan akan ditindaklanjuti tim kami.
+    </p>
+
+    <div class="feedback-grid">
+
+      <!-- Form -->
+      <div class="form-card">
+        <h3 class="form-title">💬 Kirim Pesan</h3>
+
+        <div id="fb-alert" style="display:none;" class="fb-alert"></div>
+
+        <div class="form-group">
+          <label for="fb-nama">Nama <span class="req">*</span></label>
+          <input type="text" id="fb-nama" placeholder="Nama kamu..." maxlength="100">
+        </div>
+        <div class="form-group">
+          <label for="fb-jenis">Jenis Pesan <span class="req">*</span></label>
+          <select id="fb-jenis">
+            <option value="">— Pilih jenis —</option>
+            <option value="saran">💡 Saran / Usulan</option>
+            <option value="report">🐛 Report Link Rusak</option>
+            <option value="request">📋 Request Materi Baru</option>
+            <option value="lainnya">❓ Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fb-pesan">Pesan <span class="req">*</span></label>
+          <textarea id="fb-pesan" placeholder="Tuliskan pesan kamu..." rows="4" maxlength="2000"></textarea>
+          <span class="char-count"><span id="charNum">0</span> / 2000</span>
+        </div>
+
+        <button class="btn-submit" id="btnSubmit" onclick="submitFeedback()">
+          <span id="btnText">Kirim Pesan</span>
+          <span id="btnSpin" style="display:none;">⏳</span>
+        </button>
+      </div>
+
+      <!-- Info cards -->
+      <div class="feedback-info">
+        <div class="info-card">
+          <div class="info-icon ic-blue">💡</div>
+          <div>
+            <h4>Saran Platform</h4>
+            <p>Ide fitur baru atau masukan desain? Kami terbuka untuk semua saran dari civitas akademika HMTI.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon ic-cyan">🐛</div>
+          <div>
+            <h4>Report Link Rusak</h4>
+            <p>Jika ada link Google Drive yang tidak bisa diakses, segera laporkan agar bisa diperbaiki.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon ic-teal">📋</div>
+          <div>
+            <h4>Request Materi</h4>
+            <p>Butuh dokumen yang belum tersedia? Request dan tim kami akan menambahkannya.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon ic-green">⚡</div>
+          <div>
+            <h4>Respon Cepat</h4>
+            <p>Setiap pesan ditangani maksimal 2×24 jam oleh Divisi Riset HMTI.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+
+    <div class="section-label">Hubungi Kami</div>
+    <h2 class="section-heading">Contact <span class="g">Person</span></h2>
+
+    <div class="contact-grid">
+
+      <div class="contact-left">
+        <h3>Ada pertanyaan<br>atau butuh bantuan?</h3>
+        <p>Tim Divisi Riset HMTI siap membantu. Hubungi kami melalui media sosial resmi berikut.</p>
+
+        <div class="social-links">
+          <a class="social-link" href="https://www.instagram.com/hmti_unsika/" target="_blank" rel="noopener noreferrer">
+            <div class="s-icon s-ig">📸</div>
+            <div>
+              <div class="s-label">Instagram</div>
+              <div class="s-val">@hmti_unsika</div>
+            </div>
+          </a>
+          <a class="social-link" href="https://wa.me/6289671027586" target="_blank" rel="noopener noreferrer">
+            <div class="s-icon s-wa">💬</div>
+            <div>
+              <div class="s-label">Narahubung HMTI</div>
+              <div class="s-val">+62 896-7102-7586</div>
+            </div>
+          </a>
+          <a class="social-link" href="https://www.youtube.com/@hmtiftunsika4709" target="_blank" rel="noopener noreferrer">
+            <div class="s-icon s-yt">▶</div>
+            <div>
+              <div class="s-label">YouTube</div>
+              <div class="s-val">HMTI FT UNSIKA</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="person-grid">
+        <div class="person-card">
+          <div class="person-avatar av-1">JH</div>
+          <div class="person-name">Jaya Hardiansyah</div>
+          <div class="person-role">Kepala Divisi Riset</div>
+          <a class="person-wa" href="https://wa.me/6285931006178" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar av-2">HH</div>
+          <div class="person-name">Hepi Hanapian</div>
+          <div class="person-role">PJ PIKA 1</div>
+          <a class="person-wa" href="https://wa.me/62895808520208" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar av-3">AN</div>
+          <div class="person-name">Albert Natagama</div>
+          <div class="person-role">PJ PIKA 2</div>
+          <a class="person-wa" href="https://wa.me/6285716087411" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar av-4">TS</div>
+          <div class="person-name">Trisera Sujono</div>
+          <div class="person-role">PJ PIKA 3</div>
+          <a class="person-wa" href="https://wa.me/6283138304599" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER BAR ══════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logos">
+      <img class="footer-logo" src="assets/img/logo_unsika.png" alt="Unsika">
+      <div class="footer-sep"></div>
+      <img class="footer-logo" src="assets/img/logo_hmti.webp" alt="HMTI">
+      <div class="footer-sep"></div>
+      <img class="footer-logo" src="assets/img/logo_sahitya.jpeg" alt="Sahitya">
+    </div>
+    <p class="footer-text">
+      &copy; <span id="footerYear"></span> <b>PIKA HMTI</b> — Divisi Riset HMTI · Fakultas Teknik UNSIKA
+    </p>
+  </div>
+</footer>
+<script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+
+<!-- ══════════ FLOATING NARAHUBUNG ══════════ -->
+<div class="contact-fab" id="contactFab">
+  <div class="fab-tooltip" id="fabTooltip">
+    <div class="fab-tooltip-title">📞 Narahubung</div>
+    <div class="fab-tooltip-sub">Butuh bantuan atau lupa PIN? Hubungi tim Divisi Riset HMTI.</div>
+    <a class="fab-contact-link" href="https://wa.me/6285931006178?text=Halo+Jaya+Hardiansyah%2C+saya+butuh+bantuan+terkait+PIKA+HMTI." target="_blank" rel="noopener noreferrer">
+      💬 Jaya Hardiansyah <span class="fab-role">Kepala Divisi Riset</span>
+    </a>
+    <a class="fab-contact-link" href="https://wa.me/62895808520208?text=Halo+Hepi+Hanapian%2C+saya+butuh+bantuan+terkait+PIKA+HMTI." target="_blank" rel="noopener noreferrer">
+      💬 Hepi Hanapian <span class="fab-role">PJ PIKA 1</span>
+    </a>
+    <a class="fab-contact-link" href="https://wa.me/6285716087411?text=Halo+Albert+Natagama%2C+saya+butuh+bantuan+terkait+PIKA+HMTI." target="_blank" rel="noopener noreferrer">
+      💬 Albert Natagama <span class="fab-role">PJ PIKA 2</span>
+    </a>
+    <a class="fab-contact-link" href="https://wa.me/6283138304599?text=Halo+Trisera+Sujono%2C+saya+butuh+bantuan+terkait+PIKA+HMTI." target="_blank" rel="noopener noreferrer">
+      💬 Trisera Sujono <span class="fab-role">PJ PIKA 3</span>
+    </a>
+  </div>
+  <button class="fab-main" onclick="toggleFab()" title="Hubungi Narahubung PIKA HMTI">💬</button>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Feedback — kirim langsung ke Google Apps Script (tanpa PHP proxy)
+  var GSHEET_URL = 'https://script.google.com/macros/s/AKfycbwezPpe6xXqPbAGFMLnCckBGw9cMoDne3cT8L4k8or08OAC6LemK-2B08wUzKonNVtC/exec';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var textarea = document.getElementById('fb-pesan');
+    var charNum  = document.getElementById('charNum');
+    if (textarea && charNum) {
+      textarea.addEventListener('input', function () {
+        charNum.textContent = textarea.value.length;
+        charNum.style.color = textarea.value.length > 1800 ? '#f87171' : '';
+      });
+    }
+  });
+
+  async function submitFeedback() {
+    var nama  = (document.getElementById('fb-nama')?.value  || '').trim();
+    var jenis = (document.getElementById('fb-jenis')?.value || '').trim();
+    var pesan = (document.getElementById('fb-pesan')?.value || '').trim();
+    var alertEl = document.getElementById('fb-alert');
+    var btn   = document.getElementById('btnSubmit');
+
+    function showMsg(msg, err) {
+      if (!alertEl) return;
+      alertEl.textContent = msg;
+      alertEl.className   = 'fb-alert ' + (err ? 'fb-err' : 'fb-ok');
+      alertEl.style.display = 'block';
+      alertEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (!err) setTimeout(function () { alertEl.style.display = 'none'; }, 6000);
+    }
+
+    if (!nama)  return showMsg('⚠️ Nama tidak boleh kosong.', true);
+    if (!jenis) return showMsg('⚠️ Pilih jenis pesan terlebih dahulu.', true);
+    if (!pesan) return showMsg('⚠️ Pesan tidak boleh kosong.', true);
+
+    if (btn) {
+      btn.disabled = true;
+      document.getElementById('btnText').style.display = 'none';
+      document.getElementById('btnSpin').style.display = 'inline';
+    }
+    if (alertEl) alertEl.style.display = 'none';
+
+    var last = parseInt(sessionStorage.getItem('fb_last') || '0');
+    if (Date.now() - last < 60000) {
+      var sisa = Math.ceil((60000 - (Date.now() - last)) / 1000);
+      showMsg('⏳ Tunggu ' + sisa + ' detik sebelum mengirim lagi.', true);
+      btn.disabled = false;
+      document.getElementById('btnText').style.display = '';
+      document.getElementById('btnSpin').style.display = 'none';
+      return;
+    }
+
+    try {
+      // Kirim langsung ke Google Apps Script (no-cors mode)
+      await fetch(GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nama:       nama,
+          jenis:      jenis,
+          pesan:      pesan,
+          created_at: new Date().toLocaleString('id-ID')
+        }),
+      });
+
+      showMsg('✅ Pesan berhasil dikirim! Terima kasih, kami akan segera menindaklanjuti.', false);
+      sessionStorage.setItem('fb_last', Date.now().toString());
+      document.getElementById('fb-nama').value  = '';
+      document.getElementById('fb-jenis').value = '';
+      document.getElementById('fb-pesan').value = '';
+      if (document.getElementById('charNum')) document.getElementById('charNum').textContent = '0';
+    } catch (err) {
+      showMsg('❌ Terjadi kesalahan jaringan. Coba lagi nanti.', true);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        document.getElementById('btnText').style.display = '';
+        document.getElementById('btnSpin').style.display = 'none';
+      }
+    }
+  }
+</script>
+
+<!-- Modal Beli PIN -->
+<div class="modal-overlay" id="beliModal" onclick="closeBeliOnBg(event)">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeBeliModal()">✕</button>
+
+    <div class="modal-badge">✨ Custom PIN</div>
+    <div class="modal-title">Request <span>Custom PIN</span></div>
+
+    <!-- Status Open/Close -->
+    <div class="modal-status" id="modalStatus">
+      <div class="status-row">
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Memuat...</span>
+        </div>
+        <div class="status-price">
+          💰 Harga: <strong>Rp 5.000</strong>
+        </div>
+      </div>
+      <div class="status-info" id="statusInfo"></div>
+    </div>
+
+    <div class="modal-steps">
+      <div class="step"><div class="step-num">1</div>Isi Form</div>
+      <div class="step"><div class="step-num">2</div>Bayar</div>
+      <div class="step"><div class="step-num">3</div>PIN Aktif</div>
+    </div>
+
+    <div class="modal-form">
+      <div id="beliAlert" class="modal-alert"></div>
+      <div class="fg">
+        <label>Nama Lengkap <span class="req">*</span></label>
+        <input type="text" id="beliNama" placeholder="Nama kamu..." maxlength="100">
+      </div>
+      <div class="fg">
+        <label>NIM <span class="req">*</span></label>
+        <input type="text" id="beliNim" placeholder="Contoh: 2510631140001" maxlength="13" inputmode="numeric">
+      </div>
+      <div class="fg">
+        <label>PIN yang Diinginkan <span class="req">*</span></label>
+        <input type="text" id="beliPin" placeholder="Contoh: 123456 (6 digit)" maxlength="6" inputmode="numeric">
+        <span style="font-size:11px;color:var(--t3);margin-top:4px;display:block;">⚠️ PIN harus 6 digit angka dan belum dipakai orang lain</span>
+      </div>
+      <div class="fg">
+        <label>Nomor WhatsApp <span class="req">*</span></label>
+        <input type="text" id="beliWa" placeholder="Contoh: 08xxxxxxxxxx" maxlength="15" inputmode="numeric">
+      </div>
+      <button class="modal-submit" id="beliSubmit" onclick="submitBeli()">
+        📩 Kirim ke Admin PIKA
+      </button>
+    </div>
+
+
+
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // 🛒 STATUS CUSTOM PIN
+  // Ganti CUSTOM_PIN_OPEN = true  → layanan terbuka
+  // Ganti CUSTOM_PIN_OPEN = false → layanan ditutup
+  // Edit CUSTOM_PIN_INFO untuk pesan tambahan
+  // ============================================================
+  var CUSTOM_PIN_OPEN = true;
+  var CUSTOM_PIN_INFO = 'Layanan dibuka setiap hari. PIN akan diaktifkan dalam 1x24 jam setelah pembayaran.';
+  // ============================================================
+
+  function openBeliModal() {
+    document.getElementById('beliModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+
+    // Set status open/close
+    var pill = document.getElementById('statusPill');
+    var dot  = document.getElementById('statusDot');
+    var txt  = document.getElementById('statusText');
+    var info = document.getElementById('statusInfo');
+    var btn  = document.getElementById('beliSubmit');
+
+    if (CUSTOM_PIN_OPEN) {
+      if (pill) pill.className = 'status-pill open';
+      if (txt)  txt.textContent = '🟢 Layanan Terbuka';
+      if (btn)  { btn.disabled = false; btn.textContent = '📩 Kirim ke Admin PIKA'; }
+    } else {
+      if (pill) pill.className = 'status-pill close';
+      if (txt)  txt.textContent = '🔴 Layanan Ditutup';
+      if (btn)  { btn.disabled = true; btn.textContent = '🚫 Layanan Ditutup'; }
+    }
+    if (info) info.textContent = CUSTOM_PIN_INFO;
+
+    setTimeout(function(){ document.getElementById('beliNama').focus(); }, 300);
+  }
+  function closeBeliModal() {
+    document.getElementById('beliModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  function closeBeliOnBg(e) {
+    if (e.target === document.getElementById('beliModal')) closeBeliModal();
+  }
+  function submitBeli() {
+    var nama  = (document.getElementById('beliNama')?.value || '').trim();
+    var nim   = (document.getElementById('beliNim')?.value  || '').trim();
+    var pin   = (document.getElementById('beliPin')?.value  || '').trim();
+    var wa    = (document.getElementById('beliWa')?.value   || '').trim();
+    var alertEl = document.getElementById('beliAlert');
+    function showAlert(msg, err) {
+      alertEl.textContent = msg;
+      alertEl.className   = 'modal-alert ' + (err ? 'alert-err' : 'alert-ok');
+      alertEl.style.display = 'block';
+    }
+    if (!CUSTOM_PIN_OPEN) return showAlert('🚫 Layanan custom PIN sedang ditutup. Coba lagi nanti.', true);
+    if (!nama) return showAlert('⚠️ Nama tidak boleh kosong.', true);
+    if (!nim || nim.length < 10) return showAlert('⚠️ NIM tidak valid.', true);
+    if (!pin || pin.length !== 6 || !/^\d{6}$/.test(pin)) return showAlert('⚠️ PIN harus tepat 6 digit angka.', true);
+    if (!wa  || wa.length  < 10) return showAlert('⚠️ Nomor WhatsApp tidak valid.', true);
+    var waClean = wa.replace(/\D/g, '');
+    if (waClean.startsWith('0')) waClean = '62' + waClean.slice(1);
+    var pesan = encodeURIComponent(
+      'Halo Admin PIKA HMTI, saya ingin request Custom PIN.\n\n' +
+      '📋 *Data Pemohon:*\n' +
+      '• Nama        : ' + nama + '\n' +
+      '• NIM         : ' + nim  + '\n' +
+      '• PIN Request : ' + pin  + '\n' +
+      '• WA          : ' + wa   + '\n\n' +
+      'Mohon konfirmasi ketersediaan PIN dan info pembayarannya. Terima kasih! 🙏'
+    );
+    var btn = document.getElementById('beliSubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Membuka WhatsApp...'; }
+    setTimeout(function() {
+      window.open('https://wa.me/6285716087411?text=' + pesan, '_blank');
+      showAlert('✅ WhatsApp admin sudah dibuka! Lanjutkan chat untuk proses pembelian PIN.', false);
+      if (btn) { btn.disabled = false; btn.textContent = '📩 Kirim Permintaan'; }
+      setTimeout(function() {
+        document.getElementById('beliNama').value = '';
+        document.getElementById('beliNim').value  = '';
+        document.getElementById('beliWa').value   = '';
+        alertEl.style.display = 'none';
+      }, 3000);
+    }, 600);
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeBeliModal();
+  });
+</script>
+<script>
+  // ============================================================
+  // 📢 KONFIGURASI PENGUMUMAN — edit bagian ini saja
+  // ============================================================
+  var ANNOUNCE_ON   = true;       // true = tampilkan, false = sembunyikan
+
+  var ANNOUNCE_TYPE = 'info';      // 'info' | 'warning' | 'success'
+
+  // Bisa 1 teks atau beberapa teks sekaligus (dipisah koma)
+  var ANNOUNCE_ITEMS = [
+    { icon: '📚', text: '"No Best Way, But Always A Better Way"' },
+    { icon: '🔔', text: 'Selamat Datang Menempuh Ujian Akhir Semester ' },
+  ];
+  // ============================================================
+
+  (function initAnnounce() {
+    if (!ANNOUNCE_ON) return;
+
+    var items = ANNOUNCE_ITEMS.filter(function (i) { return i.text && i.text.trim(); });
+    if (!items.length) return;
+
+    var closeKey = 'announce_v4_' + items.length + '_' + items[0].text.slice(0, 20);
+    if (sessionStorage.getItem(closeKey)) return;
+
+    var bar      = document.getElementById('announceBar');
+    var btext    = document.getElementById('announceBadgeText');
+    var stage    = document.getElementById('announceStage');
+    var dotsWrap = document.getElementById('announceDots');
+    var progress = document.getElementById('announceProgress');
+    if (!bar || !stage) return;
+
+    // Tipe badge — warna diatur lewat CSS class (.type-warning/.type-success), bukan inline style
+    var labels = { info: 'Pengumuman', warning: 'Perhatian', success: 'Info Baru' };
+    var type = (ANNOUNCE_TYPE === 'warning' || ANNOUNCE_TYPE === 'success') ? ANNOUNCE_TYPE : 'info';
+    bar.classList.add('type-' + type);
+    if (btext) btext.textContent = labels[type];
+
+    var ROTATE_MS    = 5000;
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    // Bikin satu slide per pesan
+    items.forEach(function (item, i) {
+      var el = document.createElement('div');
+      el.className = 'announce-slide' + (i === 0 ? ' active' : '');
+      el.innerHTML = '<span class="a-icon">' + item.icon + '</span><span class="a-text">' + item.text + '</span>';
+      stage.appendChild(el);
+    });
+    var slides = stage.querySelectorAll('.announce-slide');
+
+    // Bikin dot navigasi — cuma kalau pesannya lebih dari 1
+    var dots = [];
+    if (items.length > 1 && dotsWrap) {
+      items.forEach(function (_, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Pengumuman ' + (i + 1) + ' dari ' + items.length);
+        if (i === 0) b.classList.add('active');
+        b.addEventListener('click', function () { goTo(i); resetTimer(); });
+        dotsWrap.appendChild(b);
+        dots.push(b);
+      });
+    }
+
+    var current = 0;
+    var timer   = null;
+    var paused  = false;
+
+    function goTo(idx) {
+      if (idx === current || idx < 0 || idx >= slides.length) return;
+      var prev = slides[current];
+      prev.classList.remove('active');
+      prev.classList.add('leaving');
+      setTimeout(function () { prev.classList.remove('leaving'); }, 420);
+      current = idx;
+      slides[current].classList.add('active');
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+    }
+
+    function next() { goTo((current + 1) % slides.length); }
+
+    function startProgress() {
+      if (!progress || reduceMotion) return;
+      progress.classList.remove('animate');
+      progress.style.width = '0%';
+      void progress.offsetWidth; // force reflow biar transisi ke-reset beneran
+      progress.style.transitionDuration = ROTATE_MS + 'ms';
+      progress.classList.add('animate');
+      requestAnimationFrame(function () { progress.style.width = '100%'; });
+    }
+
+    function resetTimer() {
+      if (timer) clearTimeout(timer);
+      if (slides.length <= 1 || reduceMotion || paused || document.hidden) return;
+      startProgress();
+      timer = setTimeout(function () { next(); resetTimer(); }, ROTATE_MS);
+    }
+
+    // Swipe kiri/kanan buat pindah pesan (mobile/Android)
+    var touchStartX = null;
+    stage.addEventListener('touchstart', function (e) {
+      touchStartX = e.touches[0].clientX;
+      paused = true;
+      if (timer) clearTimeout(timer);
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (touchStartX === null) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 30 && slides.length > 1) {
+        if (dx < 0) goTo((current + 1) % slides.length);
+        else goTo((current - 1 + slides.length) % slides.length);
+      }
+      touchStartX = null;
+      paused = false;
+      resetTimer();
+    }, { passive: true });
+
+    // Jeda pas di-hover (desktop) / disentuh, lanjut lagi pas dilepas
+    bar.addEventListener('mouseenter', function () { paused = true; if (timer) clearTimeout(timer); });
+    bar.addEventListener('mouseleave', function () { paused = false; resetTimer(); });
+
+    // Jeda pas tab gak aktif, biar gak buang resource & gak "loncat" pas balik
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (timer) clearTimeout(timer); }
+      else { resetTimer(); }
+    });
+
+    resetTimer();
+    bar.classList.add('show');
+    bar.dataset.closeKey = closeKey;
+  })();
+
+  function closeAnnounce() {
+    var bar = document.getElementById('announceBar');
+    if (!bar) return;
+    bar.style.transition = 'max-height .35s ease, opacity .35s ease';
+    bar.style.maxHeight  = bar.offsetHeight + 'px';
+    bar.style.overflow   = 'hidden';
+    requestAnimationFrame(function() {
+      bar.style.maxHeight = '0';
+      bar.style.opacity   = '0';
+    });
+    setTimeout(function() {
+      bar.classList.remove('show');
+      bar.style.cssText = '';
+    }, 380);
+    if (bar.dataset.closeKey) sessionStorage.setItem(bar.dataset.closeKey, '1');
+  }
+</script>
+</body>
+</html>

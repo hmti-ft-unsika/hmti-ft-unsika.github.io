@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemeliharaan — PIKA HMTI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('pika-theme');
+      document.documentElement.setAttribute('data-theme', t || 'dark');
+    })();
+  </script>
+  <style>
+    body { overflow-x: hidden; }
+
+    .maint-page {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .maint-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-cards);
+      padding: var(--spacing-32);
+      width: 100%; max-width: 480px;
+      text-align: left;
+    }
+
+    .maint-logos { display: flex; align-items: center; gap: 12px; margin-bottom: var(--spacing-32); }
+    .maint-logo { height: 32px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .maint-sep  { width: 1px; height: 22px; background: var(--border); flex-shrink: 0; }
+
+    .maint-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(251,191,36,.10); border: 1px solid rgba(251,191,36,.30);
+      border-radius: var(--radius-tags); padding: 2px 8px;
+      font-size: var(--text-caption); font-weight: 500; color: #fbbf24;
+      margin-bottom: var(--spacing-16);
+    }
+    .badge-pulse { width: 6px; height: 6px; border-radius: 50%; background: #fbbf24; flex-shrink: 0; }
+
+    /* Gear tetap berputar: animasi ini menandakan proses sedang berjalan */
+    .gear-wrap { position: relative; width: 96px; height: 96px; margin: 0 0 var(--spacing-24); }
+    .gear { position: absolute; animation: spin linear infinite; }
+    .gear-big   { width: 70px; height: 70px; top: 14px; left: 0; animation-duration: 6s; }
+    .gear-small { width: 42px; height: 42px; top: 0; right: 0; animation-duration: 3.6s; animation-direction: reverse; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .gear svg { width: 100%; height: 100%; }
+    @media (prefers-reduced-motion: reduce) { .gear { animation: none; } .progress-bar { animation: none; } }
+
+    .maint-title {
+      font-size: clamp(28px, 6vw, var(--text-heading)); font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.21; color: var(--t1); margin-bottom: 12px;
+    }
+    .maint-title span { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .maint-desc { font-size: var(--text-body); color: var(--t2); line-height: 1.5; margin-bottom: var(--spacing-24); max-width: 640px; }
+
+    .progress-wrap { background: var(--surface2); border-radius: var(--radius-tags); height: 6px; overflow: hidden; margin-bottom: 8px; }
+    .progress-bar { height: 100%; border-radius: var(--radius-tags); background: var(--grad); animation: progress 3s ease-in-out infinite alternate; width: 60%; }
+    @keyframes progress { from { width: 35%; } to { width: 85%; } }
+    .progress-label { font-size: var(--text-caption); color: var(--t3); margin-bottom: var(--spacing-24); }
+
+    .maint-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: var(--spacing-24); }
+    .chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-tags); padding: 4px 10px;
+      font-size: var(--text-caption); color: var(--t2); font-weight: 500;
+    }
+
+    .maint-div { border: none; border-top: 1px solid var(--border); margin: 0 0 var(--spacing-24); }
+
+    .maint-contact { font-size: var(--text-body-sm); color: var(--t2); margin-bottom: var(--spacing-16); }
+    .maint-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(74,222,128,.10); border: 1px solid rgba(74,222,128,.25);
+      border-radius: var(--radius-buttons); padding: 8px 16px;
+      color: var(--green); font-size: var(--text-body-sm); font-weight: 600;
+      text-decoration: none; transition: background .15s;
+    }
+    .maint-wa:hover { background: rgba(74,222,128,.18); }
+
+    .btn-theme-maint {
+      position: fixed; bottom: 24px; left: 16px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--bg2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--t2);
+      transition: border-color .15s, color .15s; z-index: 100;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-theme-maint:hover { border-color: var(--border-a); color: var(--t1); }
+
+    @media (max-width: 400px) { .maint-card { padding: var(--spacing-24) var(--spacing-16); } }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+<div class="orb orb-3" aria-hidden="true"></div>
+
+<div class="maint-page">
+  <div class="maint-card">
+
+    <div class="maint-logos">
+      <img class="maint-logo" src="assets/img/logo_unsika.png" alt="Unsika">
+      <div class="maint-sep"></div>
+      <img class="maint-logo" src="assets/img/pika_logo_real.png" alt="PIKA HMTI">
+      <div class="maint-sep"></div>
+      <img class="maint-logo" src="assets/img/logo_hmti.webp" alt="HMTI">
+    </div>
+
+    <div class="maint-badge">
+      <span class="badge-pulse"></span>
+      Sedang Pemeliharaan
+    </div>
+
+    <!-- Gear animasi -->
+    <div class="gear-wrap" aria-hidden="true">
+      <div class="gear gear-big">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="var(--blue)" stroke-width="1.5"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="var(--blue)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="gear gear-small">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="var(--cyan)" stroke-width="1.8"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="var(--cyan)" stroke-width="1.8"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="maint-title">
+      Website Sedang<br>
+      <span>Dalam Pemeliharaan</span>
+    </h1>
+
+    <p class="maint-desc">
+      PIKA HMTI sedang dalam proses pemeliharaan untuk meningkatkan performa dan pengalaman kamu.
+      Kami akan segera kembali!
+    </p>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-bar"></div>
+    </div>
+    <p class="progress-label">Pemeliharaan sedang berlangsung...</p>
+
+    <!-- Info chips -->
+    <div class="maint-chips">
+      <div class="chip">🔧 Perbaikan Sistem</div>
+      <div class="chip">⚡ Peningkatan Performa</div>
+      <div class="chip">🔒 Update Keamanan</div>
+    </div>
+
+    <hr class="maint-div">
+
+    <p class="maint-contact">Ada keperluan mendesak? Hubungi narahubung kami</p>
+    <a class="maint-wa"
+       href="https://wa.me/6285931006178?text=Halo+Jaya%2C+PIKA+HMTI+sedang+maintenance%2C+ada+yang+ingin+saya+tanyakan."
+       target="_blank" rel="noopener noreferrer">
+      💬 Hubungi Narahubung
+    </a>
+
+  </div>
+</div>
+
+<button class="btn-theme-maint" onclick="toggleTheme()" id="btnTheme"></button>
+
+<script>
+  function toggleTheme() {
+    var html = document.documentElement;
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('pika-theme', next);
+    setIcon();
+  }
+  function setIcon() {
+    var btn = document.getElementById('btnTheme');
+    if (!btn) return;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = dark
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    btn.title = dark ? 'Mode Terang' : 'Mode Gelap';
+  }
+  document.addEventListener('DOMContentLoaded', setIcon);
+</script>
+</body>
+</html>
